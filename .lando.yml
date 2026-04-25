@@ -1,0 +1,37 @@
+name: book-catalog
+recipe: lemp
+config:
+  webroot: web
+  php: '8.3'
+  database: mysql:8.0
+  via: nginx
+services:
+  database:
+    type: mysql:8.0
+    creds:
+      user: yii
+      password: yii
+      database: yii
+  mailhog:
+    type: mailhog
+  pma:
+    type: phpmyadmin
+    credentials:
+      user: yii
+      password: yii
+      database: yii
+tooling:
+  composer:
+    service: appserver
+  php:
+    service: appserver
+  mysql:
+    service: database
+  yii:
+    service: appserver
+    cmd: php yii
+proxy:
+  mailhog:
+    - mail.book-catalog.lndo.site
+  pma:
+    - pma.book-catalog.lndo.site
