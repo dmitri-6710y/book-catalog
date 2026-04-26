@@ -10,7 +10,7 @@ use yii\widgets\ActiveForm;
 
 <div class="book-form">
 
-    <?php $form = ActiveForm::begin(); ?>
+    <?php $form = ActiveForm::begin(['options' => ['enctype' => 'multipart/form-data']]); ?>
 
     <?= $form->field($model, 'title')->textInput(['maxlength' => true]) ?>
 
@@ -21,6 +21,12 @@ use yii\widgets\ActiveForm;
     <?= $form->field($model, 'isbn')->textInput(['maxlength' => true]) ?>
 
     <?= $form->field($model, 'imageFile')->fileInput() ?>
+
+    <?= $form->field($model, 'authorIds')->dropDownList(
+        \yii\helpers\ArrayHelper::map(\app\models\Author::find()->all(), 'id', 'full_name'),
+        ['multiple' => 'multiple', 'size' => 8]
+    ) ?>
+
 
     <div class="form-group">
         <?= Html::submitButton('Save', ['class' => 'btn btn-success']) ?>

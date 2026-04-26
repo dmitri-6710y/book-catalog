@@ -20,6 +20,7 @@ use Yii;
 class Book extends \yii\db\ActiveRecord
 {
     public $authorIds;
+    public $imageFile;
 
     /**
      * {@inheritdoc}
@@ -41,8 +42,8 @@ class Book extends \yii\db\ActiveRecord
             [['description'], 'string'],
             [['title', 'cover_image'], 'string', 'max' => 255],
             [['isbn'], 'string', 'max' => 20],
-            [['imageFile'], 'file', 'skipOnEmpty' => true, 'extensions' => 'png, jpg, jpeg', 'maxSize' => 1024*1024*2],
-            ['authorIds', 'safe'],
+            [['imageFile'], 'file', 'skipOnEmpty' => true, 'maxSize' => 1024*1024*2],
+            [['authorIds'], 'safe'],
         ];
     }
 

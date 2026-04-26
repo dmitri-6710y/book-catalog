@@ -16,7 +16,7 @@ use Yii;
  */
 class Author extends \yii\db\ActiveRecord
 {
-
+    public $book_count;
 
     /**
      * {@inheritdoc}
@@ -34,6 +34,7 @@ class Author extends \yii\db\ActiveRecord
         return [
             [['full_name'], 'required'],
             [['full_name'], 'string', 'max' => 255],
+            [['book_count'], 'safe'],
         ];
     }
 

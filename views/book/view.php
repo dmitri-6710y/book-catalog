@@ -38,4 +38,11 @@ $this->params['breadcrumbs'][] = $this->title;
         ],
     ]) ?>
 
+    <p><strong>Авторы:</strong> 
+        <?php foreach ($model->authors as $author): ?>
+            <?= $author->full_name ?><br>
+        <?php endforeach; ?>
+    </p>
+
+
 </div>

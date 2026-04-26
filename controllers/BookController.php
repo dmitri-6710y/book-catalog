@@ -3,6 +3,7 @@
 namespace app\controllers;
 
 use app\models\Book;
+use Yii;
 use yii\data\ActiveDataProvider;
 use yii\filters\AccessControl;
 use yii\web\Controller;
@@ -123,6 +124,7 @@ class BookController extends Controller
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
+        $model->authorIds = \yii\helpers\ArrayHelper::getColumn($model->authors, 'id');
 
         if ($this->request->isPost && $model->load($this->request->post())) {
             $model->imageFile = UploadedFile::getInstance($model, 'imageFile');
