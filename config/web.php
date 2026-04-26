@@ -48,6 +48,7 @@ $config = [
             // 'rules' => [
             // ],
         ],
+        'sms' => ['class' => 'app\components\SmsPilot'],
     ],
     'params' => $params,
 ];

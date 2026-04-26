@@ -3,6 +3,7 @@
 namespace app\models;
 
 use Yii;
+use yii\helpers\VarDumper;
 
 /**
  * This is the model class for table "book".
@@ -85,6 +86,24 @@ class Book extends \yii\db\ActiveRecord
     public function afterSave($insert, $changedAttributes)
     {
         parent::afterSave($insert, $changedAttributes);
+        if ($insert) {
+            $authors = Author::findAll($this->authorIds);
+            $phones = [];
+
+            foreach ($authors as $author) {
+                $subscriptions = Subscription::find()->where(['author_id' => $author->id])->all();
+
+                foreach ($subscriptions as $sub) {
+                    $phones[$sub->phone] = true;
+                }
+            }
+            $message = "Вышла новая книга «{$this->title}» от авторов: " . implode(', ', array_map(fn($a)=>$a->full_name, $authors));
+
+            foreach (array_keys($phones) as $phone) {
+                Yii::$app->sms->send($phone, $message);
+            }
+        }
+
         if ($this->authorIds !== null) {
             BookAuthor::deleteAll(['book_id' => $this->id]);
             foreach ($this->authorIds as $authorId) {

@@ -22,7 +22,7 @@ class ReportController extends Controller
                     'rules' => [
                         [
                             'allow' => true,
-                            'roles' => ['?', '@'], // разрешить и гостям, и авторизованным
+                            'roles' => ['?', '@'],
                         ],
                     ],
                 ],
