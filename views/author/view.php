@@ -1,6 +1,8 @@
 <?php
 
+use app\models\Subscription;
 use yii\helpers\Html;
+use yii\widgets\ActiveForm;
 use yii\widgets\DetailView;
 
 /** @var yii\web\View $this */
@@ -34,4 +36,13 @@ $this->params['breadcrumbs'][] = $this->title;
         ],
     ]) ?>
 
+    <?php 
+        if (Yii::$app->user->isGuest) {
+            $subscriptionModel = new Subscription();
+            $form = ActiveForm::begin(['action' => ['author/subscribe', 'id' => $model->id]]);
+            echo $form->field($subscriptionModel, 'phone')->textInput(['placeholder' => '+7 123 456 78 90']);
+            echo \yii\helpers\Html::submitButton('Подписаться', ['class' => 'btn btn-primary']);
+            ActiveForm::end();
+        }
+    ?>
 </div>

@@ -3,7 +3,10 @@
 namespace app\controllers;
 
 use app\models\Author;
+use app\models\Subscription;
+use Yii;
 use yii\data\ActiveDataProvider;
+use yii\filters\AccessControl;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\filters\VerbFilter;
@@ -25,6 +28,16 @@ class AuthorController extends Controller
                     'class' => VerbFilter::className(),
                     'actions' => [
                         'delete' => ['POST'],
+                    ],
+                ],
+                'access' => [
+                    'class' => AccessControl::class,
+                    'only' => ['create', 'update', 'delete'],
+                    'rules' => [
+                        [
+                            'allow' => true,
+                            'roles' => ['@'], // только авторизованные
+                        ],
                     ],
                 ],
             ]
@@ -111,6 +124,23 @@ class AuthorController extends Controller
             'model' => $model,
         ]);
     }
+
+    public function actionSubscribe($id)
+    {
+        $author = Author::findOne($id);
+        if (!$author) throw new NotFoundHttpException();
+
+        $model = new Subscription();
+        $model->author_id = $author->id;
+
+        if ($model->load(Yii::$app->request->post()) && $model->save()) {
+            Yii::$app->session->setFlash('success', 'Вы подписались на автора ' . $author->full_name);
+        } else {
+            Yii::$app->session->setFlash('error', 'Ошибка подписки. Возможно, вы уже подписаны.');
+        }
+        return $this->redirect(['author/view', 'id' => $author->id]);
+    }
+
 
     /**
      * Deletes an existing Author model.

@@ -19,7 +19,7 @@ use Yii;
  */
 class Book extends \yii\db\ActiveRecord
 {
-
+    public $authorIds;
 
     /**
      * {@inheritdoc}
@@ -41,6 +41,8 @@ class Book extends \yii\db\ActiveRecord
             [['description'], 'string'],
             [['title', 'cover_image'], 'string', 'max' => 255],
             [['isbn'], 'string', 'max' => 20],
+            [['imageFile'], 'file', 'skipOnEmpty' => true, 'extensions' => 'png, jpg, jpeg', 'maxSize' => 1024*1024*2],
+            ['authorIds', 'safe'],
         ];
     }
 
@@ -77,6 +79,20 @@ class Book extends \yii\db\ActiveRecord
     public function getBookAuthors()
     {
         return $this->hasMany(BookAuthor::class, ['book_id' => 'id']);
+    }
+
+    public function afterSave($insert, $changedAttributes)
+    {
+        parent::afterSave($insert, $changedAttributes);
+        if ($this->authorIds !== null) {
+            BookAuthor::deleteAll(['book_id' => $this->id]);
+            foreach ($this->authorIds as $authorId) {
+                $ba = new BookAuthor();
+                $ba->book_id = $this->id;
+                $ba->author_id = $authorId;
+                $ba->save();
+            }
+        }
     }
 
 }
